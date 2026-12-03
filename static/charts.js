@@ -14,6 +14,8 @@
     "Gemma-4-31B": [[45.5, 40.2, 5.3], [50.5, 53.7, 15.1], [64.3, 41.5, 20.8], [57.5, 53.7, 17.0], [59.8, 48.8, 17.9], [77.7, 70.7, 18.5]],
     "Gemma-4-E4B": [[4.8, 4.9, 0.0], [6.0, 12.2, 3.8], [33.5, 24.4, 5.7], [4.5, 2.4, 1.9], [11.8, 12.2, 4.7], [40.8, 17.1, 10.4]],
   };
+  // Benchmarks where the best method is significantly higher than every other one (paired 95% CI excludes zero).
+  const SIG = { "Gemma-4-31B": [true, false, false], "Gemma-4-E4B": [true, false, false] };
   const GAINS = { // [base, RB, paired gain in pp]; every gain significant
     "Gemma-4-31B": [[45.5, 77.7, 32.2], [40.2, 70.7, 30.5], [5.3, 18.5, 13.0]],
     "Gemma-4-E4B": [[4.8, 40.8, 36.1], [4.9, 17.1, 12.2], [0.0, 10.4, 10.6]],
@@ -69,9 +71,11 @@
         text(svg, L - 10, y + 17, METHODS[i], { "text-anchor": "end", class: isRB ? "ch-lab ch-strong" : "ch-lab" });
         el("rect", { x: L, y: y + 5, width: Math.max(2, x(v) - L), height: 18, rx: 4, fill: isRB ? RB : GREY,
           class: "ch-bar", style: `transition-delay:${i * 60}ms` }, svg);
-        text(svg, x(v) + 6, y + 18, v.toFixed(1), { class: isRB || v === best ? "ch-val ch-strong" : "ch-val" });
+        const sig = v === best && SIG[model][bench];
+        text(svg, x(v) + 6, y + 18, v.toFixed(1) + (sig ? "*" : ""), { class: isRB || v === best ? "ch-val ch-strong" : "ch-val" });
         hover(el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }, svg),
-          `<b>${METHODS[i]}</b> · ${model}<br>${BENCH[bench]}: <b>${v.toFixed(1)}%</b>`);
+          `<b>${METHODS[i]}</b> · ${model}<br>${BENCH[bench]}: <b>${v.toFixed(1)}%</b>` +
+          (sig ? "<br>significantly higher than every other method" : ""));
       });
       body.appendChild(svg);
     }
