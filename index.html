@@ -41,7 +41,7 @@
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px;
            width: min(1180px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
   .stat { border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; background: #fff; text-align: center; }
-  .stat b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c); }
+  .stat b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--accent); }
   .stat p { color: #475569; font-size: 0.95rem; line-height: 1.4; margin: 8px 0 0; }
   .abstract { border: 1px solid var(--line); border-radius: 16px; padding: 6px 28px 10px; margin-top: 48px; }
   .abstract p { font-size: 0.93rem; line-height: 1.65; color: #1E293B; }
@@ -125,7 +125,7 @@
   .rb-stage li .rb-i { width: 15px; height: 15px; margin-top: 2px; color: var(--muted); }
   .rb-stage li.rb-on { opacity: 1; transform: none; }
   .rb-stage li.rb-now { background: var(--t); }
-  .rb-stage li.rb-now .rb-i { color: var(--c); }
+  .rb-stage li.rb-now .rb-i { color: var(--accent); }
   .rb-det li.rb-now .rb-i { color: var(--det); }
   .rb-out { display: flex; align-items: center; gap: 6px; border-radius: 9px; padding: 7px 9px; font-weight: 700; min-height: 2.9em;
             border: 1px dashed var(--line); color: #94A3B8; transition: all .45s; }
@@ -213,9 +213,9 @@
   </figure>
 
   <section class="stats">
-    <div class="stat" style="--c:#2F6FED"><b>+21.6 pp</b><p>average gain over the base harness</p></div>
-    <div class="stat" style="--c:#0F766E"><b>+21%</b><p>over ContraFix on SEC-bench</p></div>
-    <div class="stat" style="--c:#6D4AD8"><b>7.4&times;</b><p>fewer training episodes than RLVR</p></div>
+    <div class="stat"><b>+21.6 pp</b><p>average gain over the base harness</p></div>
+    <div class="stat"><b>+21%</b><p>over ContraFix on SEC-bench</p></div>
+    <div class="stat"><b>7.4&times;</b><p>fewer training episodes than RLVR</p></div>
   </section>
 
   <section class="abstract">
