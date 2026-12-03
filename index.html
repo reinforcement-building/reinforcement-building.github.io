@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement Building</title>
+<meta name="description" content="Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents">
+<meta property="og:title" content="Reinforcement Building">
+<meta property="og:description" content="Automatically building the harness of a defensive software security agent for a given model, without updating its weights.">
+<meta property="og:image" content="https://reinforcement-building.github.io/static/overview.png">
+<style>
+  :root { --fg: #1d1d1f; --muted: #5f6368; --line: #e3e3e3; --accent: #1a5fb4; --bg-soft: #f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         color: var(--fg); background: #fff; }
+  main { max-width: 920px; margin: 0 auto; padding: 56px 24px 64px; }
+  header { text-align: center; }
+  h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .subtitle { font-size: 1.3rem; color: var(--muted); margin: 0 0 24px; }
+  .authors { font-size: 1.1rem; margin: 0; }
+  .authors sup, .affil sup { font-size: 0.7em; }
+  .affil { color: var(--muted); margin: 6px 0 24px; }
+  .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .links a { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--fg); color: #fff;
+             text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  .links a:hover { background: var(--accent); }
+  h2 { font-size: 1.45rem; margin: 48px 0 12px; }
+  figure { margin: 40px 0 0; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .stat { background: var(--bg-soft); border-radius: 12px; padding: 18px 20px; }
+  .stat b { display: block; font-size: 1.6rem; line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: 0.93rem; }
+  pre { background: var(--bg-soft); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 20px; color: var(--muted); font-size: 0.8rem; }
+  a { color: var(--accent); }
+  @media (max-width: 640px) { h1 { font-size: 1.8rem; } .stats { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Reinforcement Building</h1>
+    <p class="subtitle">Toward Self-Improving Harnesses for Defensive Software Security Agents</p>
+    <p class="authors">Amine Lbath<sup>1,2</sup>, Aurelien Delaitre<sup>1</sup>, Vadim Okun<sup>1</sup>, Massih-Reza Amini<sup>2</sup></p>
+    <p class="affil"><sup>1</sup>National Institute of Standards and Technology &nbsp; <sup>2</sup>Université Grenoble Alpes, CNRS</p>
+    <nav class="links">
+      <a href="https://arxiv.org/abs/2611.36559">arXiv</a>
+      <a href="https://arxiv.org/pdf/2611.36559">PDF</a>
+      <a href="https://github.com/reinforcement-building/reinforcement-building">Code</a>
+      <a href="https://github.com/reinforcement-building/rb-paper-artifacts">Artifacts</a>
+    </nav>
+  </header>
+
+  <figure>
+    <img src="static/overview.png" alt="One round of Reinforcement Building">
+    <figcaption>One round of RB. The target model runs the harness on training vulnerabilities, and an execution oracle
+      grades the patches. The optimizer diagnoses the runs and writes alternative plans of edits. Deterministic checks
+      filter and test the plans, and a paired gate on held-out tasks keeps the best candidate only if fresh runs confirm
+      its gain.</figcaption>
+  </figure>
+
+  <h2>Abstract</h2>
+  <p>Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world
+    software with limited human intervention. This widens an asymmetry that already favors attackers, who need a single
+    overlooked vulnerability, whereas defenders must find and fix vulnerabilities before they are exploited. Defenders
+    therefore need markedly better defensive repair agents to keep up with the growing number of discovered
+    vulnerabilities. With each new generation of models, researchers build multi-agent harnesses that outperform a
+    single-agent baseline. These harnesses, however, are often tuned to a specific model version and may bring smaller
+    gains, or even performance degradation, when used with another model. With the increasing speed at which new models
+    are released, rebuilding a harness by hand for each new generation appears impractical.</p>
+  <p>We present Reinforcement Building (RB), a framework that automatically builds the harness of a defensive agent for
+    a given model. In each round, RB runs the current harness on training vulnerabilities and grades every patch with an
+    execution oracle. An optimizer model then proposes edits to its agents, tools, delegation edges and memory, and a
+    validation gate keeps them only if they strictly improve the harness. Without updating any weights, RB improves the
+    repair success rate of three open-weight models on three held-out benchmarks by 26% to 750% relative to the base
+    harness (10.6 to 36.1 percentage points). On SEC-bench, it outperforms ContraFix, the state-of-the-art harness
+    builder for vulnerability repair, by 21% average relative for both Gemma-4 models. Compared with reinforcement
+    learning with verifiable rewards (RLVR) on the same data, RB needs 7.4 times fewer training episodes to reach the
+    same success rate on Gemma-4-31B.</p>
+
+  <h2>Highlights</h2>
+  <div class="stats">
+    <div class="stat"><b>+26% to +750%</b><span>repair success over the base harness, for three open-weight models on three held-out benchmarks</span></div>
+    <div class="stat"><b>+21%</b><span>over ContraFix on SEC-bench, average relative for both Gemma-4 models</span></div>
+    <div class="stat"><b>7.4&times; fewer</b><span>training episodes than RLVR to reach the same success rate on Gemma-4-31B</span></div>
+  </div>
+
+  <h2>Citation</h2>
+<pre>@article{lbath2026reinforcement,
+  title   = {Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents},
+  author  = {Lbath, Amine and Delaitre, Aurelien and Okun, Vadim and Amini, Massih-Reza},
+  journal = {arXiv preprint arXiv:2611.36559},
+  year    = {2026}
+}</pre>
+
+  <footer>Certain commercial products, models and services are identified on this page to describe the work adequately.
+    Such identification does not imply recommendation or endorsement by the National Institute of Standards and
+    Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
+</main>
+</body>
+</html>
