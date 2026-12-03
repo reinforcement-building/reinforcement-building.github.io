@@ -72,34 +72,34 @@
     }
   }
 
-  // 2. Base harness -> RB for each model and benchmark.
-  function gains(body, W) {
-    const L = 104, R = 78, rowH = 28, head = 24, gap = 14;
-    const H = 26 + Object.keys(GAINS).length * (head + 3 * rowH + gap);
-    const x = (v) => L + (W - L - R) * v / 100;
-    const svg = svgOf(W, H, "Success rate of the base harness and of RB");
-    for (let v = 0; v <= 100; v += W > 520 ? 20 : 25) {
-      el("line", { x1: x(v), x2: x(v), y1: 22, y2: H - 6, stroke: GRID }, svg);
-      text(svg, x(v), 14, v + "%", { "text-anchor": "middle", class: "ch-axis" });
-    }
-    let y = 30, k = 0;
-    for (const [model, rows] of Object.entries(GAINS)) {
-      text(svg, 0, y + 14, model, { class: "ch-title" });
-      rows.forEach(([a, c, d], i) => {
-        const cy = y + head + 10 + i * rowH;
-        text(svg, L - 12, cy + 4, BENCH[i], { "text-anchor": "end", class: "ch-lab" });
-        el("line", { x1: x(a), x2: x(c), y1: cy, y2: cy, stroke: RB, "stroke-width": 3, "stroke-linecap": "round", opacity: 0.35,
-          class: "ch-grow", style: `transition-delay:${k * 70}ms` }, svg);
-        el("circle", { cx: x(a), cy, r: 6, fill: "#fff", stroke: "#94A3B8", "stroke-width": 2 }, svg);
-        el("circle", { cx: x(c), cy, r: 7, fill: RB, stroke: "#fff", "stroke-width": 2, class: "ch-pop", style: `transition-delay:${k * 70 + 300}ms` }, svg);
-        text(svg, x(c) + 13, cy + 4, `+${d.toFixed(1)} pp`, { class: "ch-val ch-strong" });
-        hover(el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg),
-          `<b>${model}</b> · ${BENCH[i]}<br>base harness ${a.toFixed(1)}% → <b>RB ${c.toFixed(1)}%</b><br>gain +${d.toFixed(1)} pp`);
-        k++;
+  // 2. Base harness -> RB: one panel per benchmark, one pair of bars per model, the gain above the RB bar.
+  function gains(body, width) {
+    const cols = width > 720 ? 3 : 1, gapX = 28, W = Math.floor((width - (cols - 1) * gapX) / cols) - 1;
+    const H = 270, L = 34, T = 40, B = 44, models = Object.keys(GAINS);
+    const y = (v) => T + (H - T - B) * (1 - v / 100);
+    const slot = (W - L) / models.length, bw = Math.min(26, slot / 3.2);
+    BENCH.forEach((bench, b) => {
+      const svg = svgOf(W, H, `${bench}: success rate of the base harness and of RB for each model`);
+      text(svg, L, 14, bench, { class: "ch-title" });
+      for (let v = 0; v <= 100; v += 25) {
+        el("line", { x1: L, x2: W, y1: y(v), y2: y(v), stroke: GRID }, svg);
+        text(svg, L - 6, y(v) + 4, v + "%", { "text-anchor": "end", class: "ch-axis" });
+      }
+      models.forEach((model, i) => {
+        const [a, c, d] = GAINS[model][b], cx = L + slot * (i + 0.5);
+        el("rect", { x: cx - bw - 1, y: y(a), width: bw, height: Math.max(1, y(0) - y(a)), rx: 3, fill: GREY,
+          class: "ch-bar ch-up", style: `transition-delay:${(b * 3 + i) * 50}ms` }, svg);
+        el("rect", { x: cx + 1, y: y(c), width: bw, height: y(0) - y(c), rx: 3, fill: RB,
+          class: "ch-bar ch-up", style: `transition-delay:${(b * 3 + i) * 50 + 120}ms` }, svg);
+        text(svg, cx + 1 + bw / 2, y(c) - 7, `+${d.toFixed(1)}`, { "text-anchor": "middle", class: "ch-val ch-strong ch-fade" });
+        const [n1, n2] = model.split(/-(?=[^-]+$)/);
+        text(svg, cx, H - B + 16, n1, { "text-anchor": "middle", class: "ch-axis" });
+        text(svg, cx, H - B + 30, n2, { "text-anchor": "middle", class: "ch-axis" });
+        hover(el("rect", { x: cx - slot / 2, y: T - 20, width: slot, height: H - T - B + 20, fill: "transparent" }, svg),
+          `<b>${model}</b> · ${bench}<br>base harness ${a.toFixed(1)}% → <b>RB ${c.toFixed(1)}%</b><br>gain +${d.toFixed(1)} pp`);
       });
-      y += head + 3 * rowH + gap;
-    }
-    body.appendChild(svg);
+      body.appendChild(svg);
+    });
   }
 
   // 3. SEC-bench success rate against training episodes (log scale), Gemma-4-31B.

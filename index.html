@@ -75,6 +75,7 @@
   .ch-pop { opacity: 0; transition: opacity .5s; }
   .ch-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease-out; }
   .ch-fade { opacity: 0; transition: opacity .6s 1.4s; }
+  .ch-up { transform-origin: bottom; transform: scaleY(0); }
   .ch-in .ch-bar { transform: none; } .ch-in .ch-grow { stroke-dashoffset: 0; } .ch-in .ch-pop, .ch-in .ch-fade { opacity: 1; }
   .ch-in .ch-line { stroke-dashoffset: 0; }
   .ch-tip { position: fixed; pointer-events: none; opacity: 0; transition: opacity .12s; background: #fff; border: 1px solid var(--line);
@@ -242,9 +243,12 @@
   <h2>Results</h2>
 
   <h3>Large gains for every model, on every benchmark</h3>
-  <p class="lead">Success rate of the base harness (white) and of the harness RB built for each model (blue). Every gain
-    is significant (95% confidence interval excludes zero).</p>
-  <div class="ch ch-one" id="ch-gains"><div class="ch-body"></div></div>
+  <p class="lead">Success rate of each model with the base harness and with the harness RB built for it. Labels give
+    the gain in percentage points; every gain is significant (95% confidence interval excludes zero).</p>
+  <div class="ch" id="ch-gains">
+    <div class="ch-top"><div class="ch-key"><span><i style="background:#CBD5E1"></i>base harness</span><span><i style="background:#2F6FED"></i>RB</span></div></div>
+    <div class="ch-body"></div>
+  </div>
 
   <h3>RB builds the strongest harness</h3>
   <p class="lead">Success rate (%) on held-out benchmarks, averaged over two passes. Every method except the base
@@ -276,9 +280,9 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
-<script src="static/icons.js?v=20261203c"></script>
-<script src="static/loop.js?v=20261203c"></script>
-<script src="static/charts.js?v=20261203c"></script>
+<script src="static/icons.js?v=20261203d"></script>
+<script src="static/loop.js?v=20261203d"></script>
+<script src="static/charts.js?v=20261203d"></script>
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
