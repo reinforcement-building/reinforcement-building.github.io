@@ -37,6 +37,53 @@
   pre { background: var(--bg-soft); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
   footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 20px; color: var(--muted); font-size: 0.8rem; }
   a { color: var(--accent); }
+  .rb { width: min(1160px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%);
+        --exe: #F4945C; --opt: #5B9DE8; --det: #475569; --ok: #15803D; --no: #B91C1C; font-size: 0.8rem; line-height: 1.4; }
+  .rb-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+  .rb-round { font-weight: 700; font-size: 1rem; }
+  .rb-legend { color: var(--muted); display: flex; align-items: center; gap: 6px; flex: 1; }
+  .rb-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-left: 8px; }
+  i.rb-exe { background: var(--exe); } i.rb-opt { background: var(--opt); } i.rb-det { background: var(--det); }
+  .rb-ctl button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 12px; margin-left: 6px; cursor: pointer; }
+  .rb-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+  .rb-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .rb-stage { position: relative; background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px;
+              display: flex; flex-direction: column; cursor: pointer; transition: opacity .3s, border-color .3s, box-shadow .3s; }
+  .rb-stage:not(:last-child)::after { content: "›"; position: absolute; right: -11px; top: 46%; color: #94A3B8; font-size: 1.2rem; }
+  .rb-stage.rb-future { opacity: .45; }
+  .rb-stage.rb-active { background: #fff; border-color: var(--c); box-shadow: 0 2px 12px rgba(17, 20, 24, .08); }
+  .rb-exe { --c: var(--exe); } .rb-opt { --c: var(--opt); } .rb-det { --c: var(--det); }
+  .rb-head { font-weight: 700; font-size: 0.92rem; }
+  .rb-num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--c); color: #fff; font-size: .7rem; margin-right: 2px; }
+  .rb-det .rb-num { border-radius: 4px; }
+  .rb-actor { color: var(--muted); font-size: .72rem; margin: 2px 0 8px; }
+  .rb-stage ol { list-style: none; padding: 0; margin: 0 0 8px; flex: 1; }
+  .rb-stage li { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; margin-bottom: 6px;
+                 opacity: .35; transition: opacity .35s, border-color .35s; }
+  .rb-stage li.rb-on { opacity: 1; }
+  .rb-active li.rb-on:last-of-type { border-color: var(--c); }
+  .rb-out { border-radius: 6px; padding: 5px 7px; font-weight: 600; min-height: 2.6em; border: 1px dashed var(--line); color: var(--muted); transition: all .35s; }
+  .rb-out.rb-on { border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 10%, white); color: var(--fg); }
+  .rb-out.rb-ok { border-color: var(--ok); background: #ECFDF3; color: var(--ok); }
+  .rb-out.rb-no { border-color: var(--no); background: #FEF2F2; color: var(--no); }
+  .rb code { font-size: .95em; }
+  .rb-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .rb-panel { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-height: 150px; }
+  .rb-harness { border-style: dashed; border-color: var(--opt); }
+  .rb-ptitle { font-weight: 700; font-size: .92rem; margin-bottom: 8px; }
+  .rb-ptitle em { font-weight: 400; color: var(--muted); font-size: .75rem; margin-left: 6px; }
+  .rb-harness-body div { margin-bottom: 6px; }
+  .rb-label { display: inline-block; width: 64px; color: var(--muted); }
+  .rb-chip { display: inline-block; border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 1px 7px; margin-right: 5px; }
+  .rb-agent { border-color: var(--opt); background: #EEF5FD; }
+  .rb-tool { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
+  .rb-none { color: var(--muted); font-style: italic; }
+  .rb-new { animation: rb-flash 1.6s ease-out; border-color: var(--exe) !important; }
+  @keyframes rb-flash { from { background: #FDE7DA; transform: scale(1.06); } to { background: #fff; transform: none; } }
+  .rb-row { display: grid; grid-template-columns: 28px 18px 44px 1fr; gap: 6px; border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px; margin-bottom: 5px; }
+  .rb-row > span:first-child { color: var(--muted); }
+  .rb-yes { color: var(--ok); font-weight: 700; } .rb-x { color: var(--no); font-weight: 700; }
+  @media (max-width: 760px) { .rb-stages { grid-template-columns: repeat(2, 1fr); } .rb-stage::after { display: none; } .rb-bottom { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { h1 { font-size: 1.8rem; } .stats { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -56,12 +103,20 @@
     </nav>
   </header>
 
-  <figure>
-    <img src="static/overview.png" alt="One round of Reinforcement Building">
-    <figcaption>One round of RB. The target model runs the harness on training vulnerabilities, and an execution oracle
-      grades the patches. The optimizer diagnoses the runs and writes alternative plans of edits. Deterministic checks
-      filter and test the plans, and a paired gate on held-out tasks keeps the best candidate only if fresh runs confirm
-      its gain.</figcaption>
+  <figure id="rb-loop" class="rb">
+    <div class="rb-bar"><span class="rb-round">Round 1</span>
+      <span class="rb-legend"><i class="rb-exe"></i>target model <i class="rb-opt"></i>optimizer <i class="rb-det"></i>deterministic</span>
+      <span class="rb-ctl"><button class="rb-play" type="button">Pause</button><button class="rb-restart" type="button">Restart</button></span></div>
+    <div class="rb-stages"></div>
+    <div class="rb-bottom">
+      <div class="rb-panel rb-harness"><div class="rb-ptitle">Harness <span class="rb-theta"></span> <em>the only object that changes</em></div><div class="rb-harness-body"></div></div>
+      <div class="rb-panel"><div class="rb-ptitle">Ledger <em>one entry per round: decision, gain on the gate tasks, plan</em></div><div class="rb-ledger-body"></div></div>
+    </div>
+    <figcaption>One round of RB, replayed for the first four rounds of the Gemma-4-31B build. The target model runs the
+      harness on training vulnerabilities, and an execution oracle grades the patches. The optimizer diagnoses the runs
+      and writes alternative plans of edits. Deterministic checks filter and test the plans, and a paired gate on
+      held-out tasks keeps the best candidate only if fresh runs confirm its gain. <sup>†</sup>Hidden from the target
+      model. <a href="static/overview.png">Static figure</a>.</figcaption>
   </figure>
 
   <h2>Abstract</h2>
@@ -102,5 +157,6 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
+<script src="static/loop.js"></script>
 </body>
 </html>
