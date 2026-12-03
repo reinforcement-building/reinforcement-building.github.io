@@ -206,11 +206,6 @@
         <div class="rb-panel rb-ledger"><div class="rb-ptitle">Ledger<em>one entry per round: decision, gain on the gate tasks, plan</em></div><div class="rb-ledger-body"></div></div>
       </div>
     </div>
-    <figcaption>One round of RB, replayed for rounds 1, 2, 4 and 6 of the Gemma-4-31B build. The target model runs the
-      harness on training vulnerabilities, and an execution oracle grades the patches. The optimizer diagnoses the runs
-      and writes alternative plans of edits. Deterministic checks filter and test the plans, and a paired gate on
-      held-out tasks keeps the best candidate only if fresh runs confirm its gain. <sup>†</sup>Hidden from the target
-      model. <a href="static/overview.png">Static figure</a></figcaption>
   </figure>
 
   <section class="stats">
@@ -280,9 +275,9 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
-<script src="static/icons.js?v=20261203d"></script>
-<script src="static/loop.js?v=20261203d"></script>
-<script src="static/charts.js?v=20261203d"></script>
+<script src="static/icons.js?v=20261203e"></script>
+<script src="static/loop.js?v=20261203e"></script>
+<script src="static/charts.js?v=20261203e"></script>
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));

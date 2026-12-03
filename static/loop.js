@@ -29,12 +29,12 @@
       ["trophy", "<b>pair</b> by task, <b>pick</b> the best candidate"],
       ["shield-check", "<b>confirm</b> the gain on fresh runs"]] },
   ];
-  // Rounds 1, 2, 4 and 6 of the Gemma-4-31B build (n: round; gain: candidate - current harness on the gate tasks).
+  // An example build of four rounds.
   const ROUNDS = [
     { n: 1, gain: 0.05, plan: "+ tool replace", ok: true },
-    { n: 2, gain: 0.14, plan: "+ agent fixer", ok: false },
+    { n: 2, gain: -0.04, plan: "+ agent fixer", ok: false },
+    { n: 3, gain: 0.03, plan: "edit patcher role", ok: false },
     { n: 4, gain: 0.33, plan: "edit role: reasoning", ok: true },
-    { n: 6, gain: -0.04, plan: "+ note, restarts 3", ok: false },
   ];
   // Harness after each accepted round.
   const HARNESS = [
