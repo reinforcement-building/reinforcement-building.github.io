@@ -13,7 +13,7 @@
       ["bug", "<b>replay</b> the PoV and its variants"],
       ["droplet", "<b>rerun</b> with LeakSanitizer and the seed corpus"]] },
     { title: "Diagnose", icon: "scan-search", actor: "optimizer agent · sandbox", kind: "opt", out: "recurring failures", steps: [
-      ["file-text", "<b>read</b> traces, oracle outputs and fixes<sup>†</sup>"],
+      ["file-text", "<b>read</b> traces, oracle outputs and fixes"],
       ["git-compare", "<b>contrast</b> the attempts on a task"],
       ["square-terminal", "<b>test</b> hypotheses in training containers"]] },
     { title: "Plan", icon: "clipboard-list", actor: "optimizer agent", kind: "opt", out: "plans Δ<sup>1</sup>, …, Δ<sup><i>K</i></sup>", steps: [
