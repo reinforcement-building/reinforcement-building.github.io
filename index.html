@@ -42,7 +42,7 @@
            width: min(1180px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
   .stat { border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; background: #fff; text-align: center; }
   .stat b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c); }
-  .stat p { color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 10px auto 0; max-width: 300px; }
+  .stat p { color: #475569; font-size: 0.95rem; line-height: 1.4; margin: 8px 0 0; }
   .abstract { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 6px 28px 10px; margin-top: 48px; }
   .abstract h2 { margin-top: 22px; }
   .bib { position: relative; }
@@ -211,12 +211,9 @@
   </figure>
 
   <section class="stats">
-    <div class="stat" style="--c:#2F6FED"><b>26% to 750%</b>
-      <p>higher repair success than the base harness, for three open-weight models on three held-out benchmarks</p></div>
-    <div class="stat" style="--c:#15803D"><b>+21%</b>
-      <p>over ContraFix, the state-of-the-art harness builder, on SEC-bench for both Gemma-4 models</p></div>
-    <div class="stat" style="--c:#C8641F"><b>7.4&times; fewer</b>
-      <p>training episodes than RLVR to reach the same success rate on Gemma-4-31B, without updating weights</p></div>
+    <div class="stat" style="--c:#2F6FED"><b>+21.6 pp</b><p>average gain over the base harness</p></div>
+    <div class="stat" style="--c:#0F766E"><b>+21%</b><p>over ContraFix on SEC-bench</p></div>
+    <div class="stat" style="--c:#6D4AD8"><b>7.4&times;</b><p>fewer training episodes than RLVR</p></div>
   </section>
 
   <section class="abstract">
