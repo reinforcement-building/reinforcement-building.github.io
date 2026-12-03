@@ -87,7 +87,6 @@
   .ch-val { fill: var(--ink3); font-variant-numeric: tabular-nums; }
   .ch-strong { fill: var(--fg); font-weight: 700; }
   .ch-axis { fill: var(--muted); font-size: 11px; }
-  .ch-note { margin: 4px 0 0; color: var(--muted); font-size: .78rem; }
   .ch-bar { transform-box: fill-box; transform-origin: left; transform: scaleX(0); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
   .ch-grow { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1s ease-out; }
   .ch-pop { opacity: 0; transition: opacity .5s; }
@@ -199,7 +198,7 @@
 <body>
 <div class="hero">
   <header>
-    <img class="logo" src="static/logo.svg?v=20261203j" alt="">
+    <img class="logo" src="static/logo.svg?v=20261203i" alt="">
     <h1>Reinforcement Building</h1>
     <p class="subtitle">Toward Self-Improving Harnesses for Defensive Software Security Agents</p>
     <p class="authors">Amine Lbath<sup>1,2</sup>, Aurelien Delaitre<sup>1</sup>, Vadim Okun<sup>1</sup>, Massih-Reza Amini<sup>2</sup></p>
@@ -270,7 +269,6 @@
     <div class="ch-top"><div class="ch-tabs"></div>
       <div class="ch-key"><span><i style="background:var(--c-rb)"></i>RB</span><span><i style="background:var(--c-base)"></i>other methods</span></div></div>
     <div class="ch-body"></div>
-    <p class="ch-note">* significantly higher than every other method (paired 95% confidence interval excludes zero)</p>
   </div>
 
   <h3>Fewer training episodes than RLVR, without updating weights</h3>
@@ -294,9 +292,9 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
-<script src="static/icons.js?v=20261203j"></script>
-<script src="static/loop.js?v=20261203j"></script>
-<script src="static/charts.js?v=20261203j"></script>
+<script src="static/icons.js?v=20261203i"></script>
+<script src="static/loop.js?v=20261203i"></script>
+<script src="static/charts.js?v=20261203i"></script>
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
