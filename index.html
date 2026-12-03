@@ -38,10 +38,18 @@
   h2::before { content: ""; display: block; width: 32px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 12px; }
   h3 { font-size: 1.08rem; margin: 40px 0 4px; }
   .lead { color: #475569; margin: 0 0 14px; font-size: 0.98rem; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .stat { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
-  .stat b { display: block; font-size: 1.75rem; line-height: 1.15; color: var(--accent); letter-spacing: -0.01em; margin-bottom: 6px; }
-  .stat span { color: #475569; font-size: 0.93rem; line-height: 1.45; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px;
+           width: min(1180px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+  .stat { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px;
+          background: linear-gradient(180deg, #F5F8FF 0%, #fff 60%); box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+          transition: transform .25s, box-shadow .25s; }
+  .stat:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(47, 111, 237, .12); }
+  .stat::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), #7AA5F5); }
+  .stat-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #E8F0FE; color: var(--accent); margin-bottom: 14px; }
+  .stat-ic svg { width: 21px; height: 21px; }
+  .stat b { display: block; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+            background: linear-gradient(90deg, #1E4FC2, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat p { color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 8px 0 0; }
   .bib { position: relative; }
   pre { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; margin: 0; }
   .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: .8rem; border: 1px solid var(--line); background: #fff;
@@ -82,7 +90,7 @@
         font-size: 0.8rem; line-height: 1.4; }
   .rb-frame { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
   .rb-i { width: 1em; height: 1em; flex: none; }
-  .rb-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .rb-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
   .rb-rounds { display: flex; gap: 6px; }
   .rb-pill { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: #fff; border-radius: 999px;
              padding: 3px 11px; color: var(--muted); font-weight: 600; cursor: pointer; transition: all .3s; }
@@ -98,8 +106,6 @@
                    border-radius: 50%; cursor: pointer; color: var(--fg); padding: 0; }
   .rb-ctl button:hover { border-color: var(--accent); color: var(--accent); }
   .rb-ctl .rb-i { width: 14px; height: 14px; }
-  .rb-progress { height: 3px; background: var(--line); border-radius: 2px; margin: 12px 0 14px; overflow: hidden; }
-  .rb-progress span { display: block; height: 100%; background: var(--accent); transition: width .5s linear; }
   .rb-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
   .rb-exe { --c: var(--exe); --t: #FEF1EA; } .rb-opt { --c: var(--opt); --t: #EDF4FD; } .rb-det { --c: var(--det); --t: #EEF1F5; }
   i.rb-exe { background: var(--exe); } i.rb-opt { background: var(--opt); } i.rb-det { background: var(--det); }
@@ -196,7 +202,6 @@
         <div class="rb-legend"><span><i class="rb-exe"></i>target model</span><span><i class="rb-opt"></i>optimizer</span><span><i class="rb-det"></i>deterministic</span></div>
         <div class="rb-ctl"><button class="rb-play" type="button" aria-label="Pause"></button><button class="rb-restart" type="button" aria-label="Restart"></button></div>
       </div>
-      <div class="rb-progress"><span></span></div>
       <div class="rb-stages"></div>
       <div class="rb-bottom">
         <div class="rb-panel rb-harness"><div class="rb-ptitle">Harness <span class="rb-theta"></span><em>the only object that changes</em></div><div class="rb-harness-body"></div></div>
@@ -209,6 +214,18 @@
       held-out tasks keeps the best candidate only if fresh runs confirm its gain. <sup>†</sup>Hidden from the target
       model. <a href="static/overview.png">Static figure</a></figcaption>
   </figure>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-ic" data-icon="trending-up"></span>
+      <b><span class="count" data-to="26">26</span>% to <span class="count" data-to="750">750</span>%</b>
+      <p>higher repair success than the base harness, for three open-weight models on three held-out benchmarks</p></div>
+    <div class="stat"><span class="stat-ic" data-icon="trophy"></span>
+      <b>+<span class="count" data-to="21">21</span>%</b>
+      <p>over ContraFix, the state-of-the-art harness builder, on SEC-bench for both Gemma-4 models</p></div>
+    <div class="stat"><span class="stat-ic" data-icon="zap"></span>
+      <b><span class="count" data-to="7.4">7.4</span>&times; fewer</b>
+      <p>training episodes than RLVR to reach the same success rate on Gemma-4-31B, without updating weights</p></div>
+  </section>
 
   <h2>Abstract</h2>
   <p>Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world
@@ -230,11 +247,6 @@
     same success rate on Gemma-4-31B.</p>
 
   <h2>Results</h2>
-  <div class="stats">
-    <div class="stat"><b>+26% to +750%</b><span>repair success over the base harness, for three open-weight models on three held-out benchmarks</span></div>
-    <div class="stat"><b>+21%</b><span>over ContraFix on SEC-bench, average relative for both Gemma-4 models</span></div>
-    <div class="stat"><b>7.4&times; fewer</b><span>training episodes than RLVR to reach the same success rate on Gemma-4-31B</span></div>
-  </div>
 
   <h3>RB builds the strongest harness</h3>
   <p class="lead">Success rate (%) on held-out benchmarks, averaged over two passes. Every method except the base
@@ -277,6 +289,22 @@
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
+  document.querySelectorAll(".stat-ic").forEach((e) => (e.innerHTML =
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.dataset.icon]}</svg>`));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const counts = document.querySelectorAll(".count");
+    counts.forEach((c) => (c.textContent = "0"));
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
+        counts.forEach((c) => { const to = +c.dataset.to; c.textContent = (to % 1 ? (to * ease).toFixed(1) : Math.round(to * ease)); });
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 }).observe(document.querySelector(".stats"));
+  }
   document.querySelector(".copy").addEventListener("click", (e) => {
     navigator.clipboard.writeText(document.getElementById("bibtex").textContent).then(() => {
       e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy"), 1500); });

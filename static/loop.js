@@ -56,7 +56,6 @@
     });
     frames.push({ r, k: 6, done: true, ms: 2800 });
   });
-  const perRound = frames.length / ROUNDS.length;
 
   // Static structure.
   $(".rb-rounds").innerHTML = ROUNDS.map((_, r) => `<span class="rb-pill" data-r="${r}">Round ${r + 1}</span>`).join("");
@@ -90,7 +89,6 @@
       p.className = "rb-pill" + (r === f.r ? " rb-cur" : "") + (past ? (ROUNDS[r].ok ? " rb-ok" : " rb-no") : "");
       p.innerHTML = (past ? icon(ROUNDS[r].ok ? "check" : "x") : "") + `Round ${r + 1}`;
     });
-    $(".rb-progress span").style.width = `${100 * ((idx % perRound) + 1) / perRound}%`;
     [...grid.children].forEach((el, k) => {
       el.classList.toggle("rb-active", k === f.k);
       el.classList.toggle("rb-past", k < f.k);
