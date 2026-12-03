@@ -14,7 +14,7 @@
     "Gemma-4-31B": [[45.5, 40.2, 5.3], [50.5, 53.7, 15.1], [64.3, 41.5, 20.8], [57.5, 53.7, 17.0], [59.8, 48.8, 17.9], [77.7, 70.7, 18.5]],
     "Gemma-4-E4B": [[4.8, 4.9, 0.0], [6.0, 12.2, 3.8], [33.5, 24.4, 5.7], [4.5, 2.4, 1.9], [11.8, 12.2, 4.7], [40.8, 17.1, 10.4]],
   };
-  const GAINS = { // [base, RB, paired gain in pp]
+  const GAINS = { // [base, RB, paired gain in pp]; every gain significant
     "Gemma-4-31B": [[45.5, 77.7, 32.2], [40.2, 70.7, 30.5], [5.3, 18.5, 13.0]],
     "Gemma-4-E4B": [[4.8, 40.8, 36.1], [4.9, 17.1, 12.2], [0.0, 10.4, 10.6]],
     "GPT-OSS-120B": [[59.5, 91.8, 32.2], [58.7, 73.9, 15.2], [16.0, 28.3, 12.3]],
@@ -135,8 +135,6 @@
       el("path", { d, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linejoin": "round", pathLength: 1, class: "ch-line" }, svg);
       pts.forEach(([e, v]) => {
         el("circle", { cx: x(e), cy: y(v), r: 5, fill: color, stroke: getComputedStyle(document.documentElement).getPropertyValue("--card").trim(), "stroke-width": 2, class: "ch-pop" }, svg);
-        hover(el("circle", { cx: x(e), cy: y(v), r: 14, fill: "transparent" }, svg),
-          `<b>${name}</b>, ${e ? e.toLocaleString("en") + " training episodes" : "base harness"}<br>SEC-bench: <b>${v}%</b>`);
       });
       const [le, lv] = pts[pts.length - 1];
       text(svg, x(le) + 9, y(lv) + 18, name, { class: "ch-lab ch-strong" });
