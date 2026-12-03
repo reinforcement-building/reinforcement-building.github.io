@@ -40,16 +40,11 @@
   .lead { color: #475569; margin: 0 0 14px; font-size: 0.98rem; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px;
            width: min(1180px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
-  .stat { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px;
-          background: linear-gradient(180deg, #F5F8FF 0%, #fff 60%); box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
-          transition: transform .25s, box-shadow .25s; }
-  .stat:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(47, 111, 237, .12); }
-  .stat::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--accent), #7AA5F5); }
-  .stat-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #E8F0FE; color: var(--accent); margin-bottom: 14px; }
-  .stat-ic svg { width: 21px; height: 21px; }
-  .stat b { display: block; font-size: 2.1rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
-            background: linear-gradient(90deg, #1E4FC2, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat p { color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 8px 0 0; }
+  .stat { border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; background: #fff; text-align: center; }
+  .stat b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c); }
+  .stat p { color: #475569; font-size: 0.92rem; line-height: 1.5; margin: 10px auto 0; max-width: 300px; }
+  .abstract { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 6px 28px 10px; margin-top: 48px; }
+  .abstract h2 { margin-top: 22px; }
   .bib { position: relative; }
   pre { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; margin: 0; }
   .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: .8rem; border: 1px solid var(--line); background: #fff;
@@ -216,17 +211,15 @@
   </figure>
 
   <section class="stats">
-    <div class="stat"><span class="stat-ic" data-icon="trending-up"></span>
-      <b><span class="count" data-to="26">26</span>% to <span class="count" data-to="750">750</span>%</b>
+    <div class="stat" style="--c:#2F6FED"><b><span class="count" data-to="26">26</span>% to <span class="count" data-to="750">750</span>%</b>
       <p>higher repair success than the base harness, for three open-weight models on three held-out benchmarks</p></div>
-    <div class="stat"><span class="stat-ic" data-icon="trophy"></span>
-      <b>+<span class="count" data-to="21">21</span>%</b>
+    <div class="stat" style="--c:#15803D"><b>+<span class="count" data-to="21">21</span>%</b>
       <p>over ContraFix, the state-of-the-art harness builder, on SEC-bench for both Gemma-4 models</p></div>
-    <div class="stat"><span class="stat-ic" data-icon="zap"></span>
-      <b><span class="count" data-to="7.4">7.4</span>&times; fewer</b>
+    <div class="stat" style="--c:#C8641F"><b><span class="count" data-to="7.4">7.4</span>&times; fewer</b>
       <p>training episodes than RLVR to reach the same success rate on Gemma-4-31B, without updating weights</p></div>
   </section>
 
+  <section class="abstract">
   <h2>Abstract</h2>
   <p>Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world
     software with limited human intervention. This widens an asymmetry that already favors attackers, who need a single
@@ -245,6 +238,7 @@
     builder for vulnerability repair, by 21% average relative for both Gemma-4 models. Compared with reinforcement
     learning with verifiable rewards (RLVR) on the same data, RB needs 7.4 times fewer training episodes to reach the
     same success rate on Gemma-4-31B.</p>
+  </section>
 
   <h2>Results</h2>
 
@@ -283,14 +277,12 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
-<script src="static/icons.js"></script>
-<script src="static/loop.js"></script>
-<script src="static/charts.js"></script>
+<script src="static/icons.js?v=20261203b"></script>
+<script src="static/loop.js?v=20261203b"></script>
+<script src="static/charts.js?v=20261203b"></script>
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
-  document.querySelectorAll(".stat-ic").forEach((e) => (e.innerHTML =
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[e.dataset.icon]}</svg>`));
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const counts = document.querySelectorAll(".count");
     counts.forEach((c) => (c.textContent = "0"));
