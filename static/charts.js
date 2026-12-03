@@ -2,7 +2,12 @@
 // Each chart is drawn at the width of its container, so its text keeps its size on small screens.
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const RB = "#2F6FED", RLVR = "#C8641F", GREY = "#CBD5E1", INK = "#111418", GRID = "#EEF2F6";
+  // Colours come from the page's CSS variables, so the charts follow its light or dark theme.
+  let RB, RLVR, GREY, INK, GRID, REF;
+  function palette() {
+    const v = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    [RB, RLVR, GREY, INK, GRID, REF] = ["--c-rb", "--c-rlvr", "--c-base", "--fg", "--c-grid", "--c-ref"].map(v);
+  }
   const BENCH = ["SEC-bench", "CyberGym-E2E", "PatchBench"];
   const METHODS = ["Base harness", "EvoRepair", "ContraFix", "RLVR", "WSP", "RB"];
   const MAIN = {
@@ -116,7 +121,7 @@
     for (const e of [0, 100, 1000]) text(svg, x(e), H - B + 20, e.toLocaleString("en"), { "text-anchor": "middle", class: "ch-axis" });
     text(svg, (L + W - R) / 2, H - 6, "training episodes (log scale)", { "text-anchor": "middle", class: "ch-axis" });
     for (const [name, v, dash] of [["ContraFix", 64.3, ""], ["EvoRepair", 50.5, "5 4"]]) {
-      el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#94A3B8", "stroke-dasharray": dash, "stroke-width": 1.5 }, svg);
+      el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: REF, "stroke-dasharray": dash, "stroke-width": 1.5 }, svg);
       text(svg, W - R, y(v) - 6, `${name} ${v}%`, { "text-anchor": "end", class: "ch-lab ch-muted" });
     }
     const defs = el("defs", {}, svg);
@@ -129,7 +134,7 @@
       const d = pts.map(([e, v], i) => `${i ? "L" : "M"}${x(e).toFixed(1)} ${y(v).toFixed(1)}`).join("");
       el("path", { d, fill: "none", stroke: color, "stroke-width": 2.5, "stroke-linejoin": "round", pathLength: 1, class: "ch-line" }, svg);
       pts.forEach(([e, v]) => {
-        el("circle", { cx: x(e), cy: y(v), r: 5, fill: color, stroke: "#fff", "stroke-width": 2, class: "ch-pop" }, svg);
+        el("circle", { cx: x(e), cy: y(v), r: 5, fill: color, stroke: getComputedStyle(document.documentElement).getPropertyValue("--card").trim(), "stroke-width": 2, class: "ch-pop" }, svg);
         hover(el("circle", { cx: x(e), cy: y(v), r: 14, fill: "transparent" }, svg),
           `<b>${name}</b>, ${e ? e.toLocaleString("en") + " training episodes" : "base harness"}<br>SEC-bench: <b>${v}%</b>`);
       });
@@ -142,6 +147,7 @@
   const charts = [["ch-methods", methods], ["ch-gains", gains], ["ch-curve", curve]]
     .map(([id, fn]) => [document.getElementById(id), fn]).filter(([root]) => root);
   function draw() {
+    palette();
     for (const [root, fn] of charts) {
       const body = root.querySelector(".ch-body");
       body.innerHTML = "";
@@ -150,6 +156,7 @@
   }
   draw();
   let last = innerWidth;
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
   addEventListener("resize", () => { if (Math.abs(innerWidth - last) > 30) { last = innerWidth; draw(); } });
   for (const [root] of charts) {
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { root.classList.add("ch-in"); o.disconnect(); } },

@@ -101,8 +101,8 @@
     });
     const gate = grid.children[5].querySelector(".rb-out");
     gate.innerHTML = decided
-      ? (round.ok ? `${icon("check")}<span>accept: ${T}<sub>${round.n}</sub> = ${T}′<sub>k⋆</sub></span>`
-                  : `${icon("x")}<span>revert: ${T}<sub>${round.n}</sub> = ${T}<sub>${round.n - 1}</sub></span>`)
+      ? (round.ok ? `${icon("check")}<span>accept ${T}′<sub>k⋆</sub></span>`
+                  : `${icon("x")}<span>revert to ${T}<sub>${round.n - 1}</sub></span>`)
       : "<span>accept or revert</span>";
     gate.classList.toggle("rb-ok", decided && round.ok);
     gate.classList.toggle("rb-no", decided && !round.ok);
