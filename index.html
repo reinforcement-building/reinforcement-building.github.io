@@ -87,7 +87,7 @@
 
   /* animated figure */
   .rb { width: min(1180px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); margin: 44px 0 0;
-        font-size: 0.8rem; line-height: 1.4; }
+        font-size: 0.88rem; line-height: 1.45; }
   .rb-frame { background: var(--soft); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
   .rb-i { width: 1em; height: 1em; flex: none; }
   .rb-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -106,27 +106,27 @@
                    border-radius: 50%; cursor: pointer; color: var(--fg); padding: 0; }
   .rb-ctl button:hover { border-color: var(--accent); color: var(--accent); }
   .rb-ctl .rb-i { width: 14px; height: 14px; }
-  .rb-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .rb-stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
   .rb-exe { --c: var(--exe); --t: #FEF1EA; } .rb-opt { --c: var(--opt); --t: #EDF4FD; } .rb-det { --c: var(--det); --t: #EEF1F5; }
   i.rb-exe { background: var(--exe); } i.rb-opt { background: var(--opt); } i.rb-det { background: var(--det); }
   .rb-stage { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex;
               flex-direction: column; cursor: pointer; box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
               transition: opacity .4s, box-shadow .4s, transform .4s, border-color .4s, filter .4s; }
   .rb-stage::before { content: ""; position: absolute; inset: 0 12px auto; height: 3px; border-radius: 0 0 3px 3px; background: var(--c); opacity: .9; }
-  .rb-stage.rb-future { opacity: .5; filter: saturate(.3); }
+  .rb-stage.rb-future { opacity: .72; filter: saturate(.4); }
   .rb-stage.rb-active { border-color: var(--c); box-shadow: 0 0 0 3px var(--t), 0 10px 24px rgba(15, 23, 42, .10); transform: translateY(-3px); }
   .rb-head { display: flex; gap: 9px; align-items: flex-start; margin: 4px 0 10px; }
   .rb-tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--t); color: var(--c); flex: none; }
   .rb-det .rb-tile { color: var(--det); }
   .rb-tile .rb-i { width: 18px; height: 18px; }
-  .rb-title { font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+  .rb-title { font-weight: 700; font-size: 1.02rem; line-height: 1.2; }
   .rb-num { color: var(--muted); font-weight: 600; margin-right: 5px; }
-  .rb-actor { display: inline-block; margin-top: 3px; font-size: .7rem; color: var(--c); font-weight: 600; }
+  .rb-actor { display: inline-block; margin-top: 3px; font-size: .76rem; color: var(--c); font-weight: 600; }
   .rb-det .rb-actor { color: var(--det); }
   .rb-stage ol { list-style: none; padding: 0; margin: 0 0 10px; flex: 1; }
-  .rb-stage li { display: flex; gap: 7px; align-items: flex-start; padding: 5px 4px; border-radius: 7px; opacity: .22;
+  .rb-stage li { display: flex; gap: 7px; align-items: flex-start; padding: 5px 4px; border-radius: 7px; opacity: .45; color: #1E293B;
                  transform: translateY(3px); transition: opacity .45s, transform .45s, background .45s; }
-  .rb-stage li .rb-i { width: 14px; height: 14px; margin-top: 1px; color: var(--muted); }
+  .rb-stage li .rb-i { width: 15px; height: 15px; margin-top: 2px; color: var(--muted); }
   .rb-stage li.rb-on { opacity: 1; transform: none; }
   .rb-stage li.rb-now { background: var(--t); }
   .rb-stage li.rb-now .rb-i { color: var(--c); }
@@ -145,7 +145,7 @@
   .rb-panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 168px; }
   .rb-ptitle { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: .95rem; margin-bottom: 10px; }
   .rb-ptitle > .rb-i { width: 17px; height: 17px; color: var(--muted); }
-  .rb-ptitle em { font-weight: 400; color: var(--muted); font-size: .74rem; font-style: normal; margin-left: 4px; }
+  .rb-ptitle em { font-weight: 400; color: var(--muted); font-size: .8rem; font-style: normal; margin-left: 4px; }
   .rb-theta { color: var(--accent); }
   .rb-agentcard { border: 1px solid #CFE0F8; background: #F7FAFE; border-radius: 10px; padding: 9px 11px; }
   .rb-agentname { display: flex; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 7px; color: #1E4E8C; }
