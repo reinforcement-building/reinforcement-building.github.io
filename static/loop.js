@@ -29,12 +29,12 @@
       ["trophy", "<b>pair</b> by task, <b>pick</b> the best candidate"],
       ["shield-check", "<b>confirm</b> the gain on fresh runs"]] },
   ];
-  // Gemma-4-31B build, rounds 1-4 (gain on the gate tasks), as in the paper's figure.
+  // Rounds 1, 2, 4 and 6 of the Gemma-4-31B build (n: round; gain: candidate - current harness on the gate tasks).
   const ROUNDS = [
-    { gain: 0.05, plan: "+ tool replace", ok: true },
-    { gain: 0.14, plan: "+ agent fixer", ok: false },
-    { gain: 0.03, plan: "edit patcher role", ok: false },
-    { gain: 0.33, plan: "edit role: reasoning", ok: true },
+    { n: 1, gain: 0.05, plan: "+ tool replace", ok: true },
+    { n: 2, gain: 0.14, plan: "+ agent fixer", ok: false },
+    { n: 4, gain: 0.33, plan: "edit role: reasoning", ok: true },
+    { n: 6, gain: -0.04, plan: "+ note, restarts 3", ok: false },
   ];
   // Harness after each accepted round.
   const HARNESS = [
@@ -58,7 +58,7 @@
   });
 
   // Static structure.
-  $(".rb-rounds").innerHTML = ROUNDS.map((_, r) => `<span class="rb-pill" data-r="${r}">Round ${r + 1}</span>`).join("");
+  $(".rb-rounds").innerHTML = ROUNDS.map((_, r) => `<span class="rb-pill" data-r="${r}">Round ${ROUNDS[r].n}</span>`).join("");
   $(".rb-play").innerHTML = icon("pause");
   $(".rb-restart").innerHTML = icon("rotate-ccw");
   $(".rb-harness .rb-ptitle").insertAdjacentHTML("afterbegin", icon("layers"));
@@ -87,7 +87,7 @@
     root.querySelectorAll(".rb-pill").forEach((p, r) => {
       const past = r < f.r || (r === f.r && f.done);
       p.className = "rb-pill" + (r === f.r ? " rb-cur" : "") + (past ? (ROUNDS[r].ok ? " rb-ok" : " rb-no") : "");
-      p.innerHTML = (past ? icon(ROUNDS[r].ok ? "check" : "x") : "") + `Round ${r + 1}`;
+      p.innerHTML = (past ? icon(ROUNDS[r].ok ? "check" : "x") : "") + `Round ${ROUNDS[r].n}`;
     });
     [...grid.children].forEach((el, k) => {
       el.classList.toggle("rb-active", k === f.k);
@@ -101,8 +101,8 @@
     });
     const gate = grid.children[5].querySelector(".rb-out");
     gate.innerHTML = decided
-      ? (round.ok ? `${icon("check")}<span>accept: ${T}<sub>${f.r + 1}</sub> = ${T}′<sub>k⋆</sub></span>`
-                  : `${icon("x")}<span>revert: ${T}<sub>${f.r + 1}</sub> = ${T}<sub>${f.r}</sub></span>`)
+      ? (round.ok ? `${icon("check")}<span>accept: ${T}<sub>${round.n}</sub> = ${T}′<sub>k⋆</sub></span>`
+                  : `${icon("x")}<span>revert: ${T}<sub>${round.n}</sub> = ${T}<sub>${round.n - 1}</sub></span>`)
       : "<span>accept or revert</span>";
     gate.classList.toggle("rb-ok", decided && round.ok);
     gate.classList.toggle("rb-no", decided && !round.ok);
@@ -110,7 +110,7 @@
     const v = version(f.r, f.done), h = HARNESS[v], prev = HARNESS[Math.max(0, v - 1)];
     const fresh = f.done && round.ok;
     const chip = (text, cls, isNew) => `<span class="rb-chip ${cls}${isNew ? " rb-new" : ""}">${text}</span>`;
-    $(".rb-theta").innerHTML = `${T}<sub>${f.done ? f.r + 1 : f.r}</sub>`;
+    $(".rb-theta").innerHTML = `${T}<sub>${f.done ? round.n : round.n - 1}</sub>`;
     $(".rb-harness-body").innerHTML = `<div class="rb-agentcard">
         <div class="rb-agentname">${icon("bot")}patcher</div>
         <div class="rb-row2"><span class="rb-label">tools</span>${h.tools.map((x) => chip(x, "rb-tool", fresh && !prev.tools.includes(x))).join("")}</div>
@@ -120,10 +120,10 @@
         <div class="rb-row2"><span class="rb-label">role</span>${chip(icon("pencil") + h.role, "", fresh)}</div></div>`;
     const n = f.done ? f.r + 1 : f.r;
     $(".rb-ledger-body").innerHTML = ROUNDS.slice(0, n).map((x, i) =>
-      `<div class="rb-entry${i === n - 1 && f.done ? " rb-new" : ""}"><span class="rb-r">r${i + 1}</span>
+      `<div class="rb-entry${i === n - 1 && f.done ? " rb-new" : ""}"><span class="rb-r">r${x.n}</span>
         <span class="rb-mark ${x.ok ? "rb-ok" : "rb-no"}">${icon(x.ok ? "check" : "x")}</span>
-        <span class="rb-bar"><span style="width:${(100 * x.gain / 0.35).toFixed(0)}%"></span></span>
-        <span class="rb-gain">+${x.gain.toFixed(2).slice(1)}</span><span class="rb-plan">${x.plan}</span></div>`).join("")
+        <span class="rb-bar"><span class="${x.gain < 0 ? "rb-neg" : ""}" style="width:${(100 * Math.abs(x.gain) / 0.35).toFixed(0)}%"></span></span>
+        <span class="rb-gain">${x.gain < 0 ? "−" : "+"}${Math.abs(x.gain).toFixed(2).slice(1)}</span><span class="rb-plan">${x.plan}</span></div>`).join("")
       || '<div class="rb-none">The first entry appears when round 1 ends.</div>';
     $(".rb-play").innerHTML = icon(playing ? "pause" : "play");
     $(".rb-play").setAttribute("aria-label", playing ? "Pause" : "Play");

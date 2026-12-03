@@ -43,7 +43,8 @@
   .stat { border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; background: #fff; text-align: center; }
   .stat b { display: block; font-size: 2.2rem; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--c); }
   .stat p { color: #475569; font-size: 0.95rem; line-height: 1.4; margin: 8px 0 0; }
-  .abstract { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 6px 28px 10px; margin-top: 48px; }
+  .abstract { border: 1px solid var(--line); border-radius: 16px; padding: 6px 28px 10px; margin-top: 48px; }
+  .abstract p { font-size: 0.93rem; line-height: 1.65; color: #1E293B; }
   .abstract h2 { margin-top: 22px; }
   .bib { position: relative; }
   pre { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; overflow-x: auto; font-size: 0.84rem; line-height: 1.5; margin: 0; }
@@ -162,6 +163,7 @@
   .rb-mark.rb-ok { background: var(--ok); } .rb-mark.rb-no { background: var(--no); }
   .rb-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .rb-bar span { display: block; height: 100%; background: #94A3B8; border-radius: 3px; }
+  .rb-bar span.rb-neg { background: #E8A0A0; }
   .rb-gain { font-variant-numeric: tabular-nums; font-weight: 600; }
   .rb-plan { color: #334155; }
   figcaption { color: var(--muted); font-size: 0.86rem; margin: 12px auto 0; max-width: 920px; padding: 0 8px; }
@@ -203,7 +205,7 @@
         <div class="rb-panel rb-ledger"><div class="rb-ptitle">Ledger<em>one entry per round: decision, gain on the gate tasks, plan</em></div><div class="rb-ledger-body"></div></div>
       </div>
     </div>
-    <figcaption>One round of RB, replayed for the first four rounds of the Gemma-4-31B build. The target model runs the
+    <figcaption>One round of RB, replayed for rounds 1, 2, 4 and 6 of the Gemma-4-31B build. The target model runs the
       harness on training vulnerabilities, and an execution oracle grades the patches. The optimizer diagnoses the runs
       and writes alternative plans of edits. Deterministic checks filter and test the plans, and a paired gate on
       held-out tasks keeps the best candidate only if fresh runs confirm its gain. <sup>†</sup>Hidden from the target
@@ -274,9 +276,9 @@
     Such identification does not imply recommendation or endorsement by the National Institute of Standards and
     Technology (NIST), nor does it imply that they are necessarily the best available for the purpose.</footer>
 </main>
-<script src="static/icons.js?v=20261203b"></script>
-<script src="static/loop.js?v=20261203b"></script>
-<script src="static/charts.js?v=20261203b"></script>
+<script src="static/icons.js?v=20261203c"></script>
+<script src="static/loop.js?v=20261203c"></script>
+<script src="static/charts.js?v=20261203c"></script>
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
