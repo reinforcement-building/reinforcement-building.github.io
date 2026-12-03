@@ -211,11 +211,11 @@
   </figure>
 
   <section class="stats">
-    <div class="stat" style="--c:#2F6FED"><b><span class="count" data-to="26">26</span>% to <span class="count" data-to="750">750</span>%</b>
+    <div class="stat" style="--c:#2F6FED"><b>26% to 750%</b>
       <p>higher repair success than the base harness, for three open-weight models on three held-out benchmarks</p></div>
-    <div class="stat" style="--c:#15803D"><b>+<span class="count" data-to="21">21</span>%</b>
+    <div class="stat" style="--c:#15803D"><b>+21%</b>
       <p>over ContraFix, the state-of-the-art harness builder, on SEC-bench for both Gemma-4 models</p></div>
-    <div class="stat" style="--c:#C8641F"><b><span class="count" data-to="7.4">7.4</span>&times; fewer</b>
+    <div class="stat" style="--c:#C8641F"><b>7.4&times; fewer</b>
       <p>training episodes than RLVR to reach the same success rate on Gemma-4-31B, without updating weights</p></div>
   </section>
 
@@ -283,20 +283,6 @@
 <script>
   document.querySelectorAll(".links a[data-icon]").forEach((a) => a.insertAdjacentHTML("afterbegin",
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[a.dataset.icon]}</svg>`));
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const counts = document.querySelectorAll(".count");
-    counts.forEach((c) => (c.textContent = "0"));
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return; o.disconnect();
-      const t0 = performance.now();
-      const step = (t) => {
-        const k = Math.min(1, (t - t0) / 1400), ease = 1 - Math.pow(1 - k, 3);
-        counts.forEach((c) => { const to = +c.dataset.to; c.textContent = (to % 1 ? (to * ease).toFixed(1) : Math.round(to * ease)); });
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.4 }).observe(document.querySelector(".stats"));
-  }
   document.querySelector(".copy").addEventListener("click", (e) => {
     navigator.clipboard.writeText(document.getElementById("bibtex").textContent).then(() => {
       e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy"), 1500); });
