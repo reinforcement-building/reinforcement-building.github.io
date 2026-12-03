@@ -137,6 +137,20 @@
   $(".rb-play").addEventListener("click", () => (playing ? pause() : play()));
   $(".rb-restart").addEventListener("click", () => { pause(); go(0); play(); });
 
+  // Keep the box the same size throughout: lay out every frame once and fix the height to the tallest.
+  const frameBox = $(".rb-frame");
+  function lockHeight() {
+    const keep = idx;
+    frameBox.style.minHeight = "";
+    let h = 0;
+    for (idx = 0; idx < frames.length; idx++) { render(); h = Math.max(h, frameBox.offsetHeight); }
+    idx = keep; render();
+    frameBox.style.minHeight = h + "px";
+  }
+  lockHeight();
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; lockHeight(); } });
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { go(frames.length - 1); return; }
   go(0);
   // Play only while the figure is on screen.
